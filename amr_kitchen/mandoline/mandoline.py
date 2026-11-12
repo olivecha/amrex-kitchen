@@ -326,7 +326,8 @@ class Mandoline(PlotfileCooker):
 
             # Set face color to colormap minimum so masked
             # Values look good
-            plt.gca().set_facecolor(plt.cm.get_cmap(cmap)(0)) 
+            cmap_fun = matplotlib.colormaps[cmap]
+            plt.gca().set_facecolor(cmap_fun(0.0)) 
 
             # Plot the slice
             plt.pcolormesh(pltdata['x'],
